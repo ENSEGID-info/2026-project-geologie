@@ -1,9 +1,24 @@
 #Adrien
 import pandas as pd
 import geopandas as gpd
-import shapely.
+import shapely.lines as shpl
 
-def tableau_failles ("(H:)\TD_info\donnes\transfer_14343934_files_323f6743\Donnees_Projets_Info_1A\CartesGeol\CartesGeol\France\GEO050K_HARM_064_L_STRUCT.shp", bassin : gpd GeoDataFrame):
+def decoupage_fa_bave(chemin_carte_failles: str, chemin_limite_bassin: str):
+    
+    map=gpd.read_file(chemin_carte_failles)
+    
+    carfaille=map.to_crs(epsg=2154)
+    
+    bassin=gpd.read_file(chemin_limite_bassin)
+    
+    bassin93=bassin.to_crs(epsg=2154)
+    
+    failles_decoupees=gpd.clip(carfaille, bassin93)
+    
+    return (failles_decoupees)
+    
+
+def tableau_failles ("(H:)\TD_info\donnes\Failles\Donnees_Projets_Info_1A\CartesGeol\CartesGeol\France\GEO050K_HARM_064\GEO050K_HARM_064_L_STRUCT.shp", bassin : gpd GeoDataFrame):
     
     """Créer un tableau regroupant les failles et leurs caractéristiques.
         Parameters
@@ -14,13 +29,9 @@ def tableau_failles ("(H:)\TD_info\donnes\transfer_14343934_files_323f6743\Donne
         Returns
         -------
         info_failles : csv or gpd.GeoDataFrame
-            longueur des failles en km, densité des failles en km/km2, type de faille
+            longueur des failles en km, densité des failles en km/km2
         A APPLIQUER POUR LES DEUX BASSINS
+        Rendu sous la forme d'un tableau en 1x2 avec seulement deux valeurs
     """
-    
-    
-    
-    
-    
     
     pass
