@@ -7,7 +7,6 @@ et mettez à jour les imports ci-dessous.
 
 from .tache1 import lire_donnees
 from .tache2 import nettoyer
-from .tache3 import trier
 
 
 def etape1_main():
