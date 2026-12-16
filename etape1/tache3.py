@@ -243,3 +243,22 @@ plt.ylim(2000, 750)
 plt.show()
 plt.show()
 
+
+
+carte_erodabilite = np.where(e != 0, e, f)
+
+plt.figure(figsize=(12, 10))
+
+plt.imshow(carte_erodabilite, cmap="viridis")
+
+plt.colorbar(label="Érodabilité")
+
+plt.title("Carte d'érodabilité des secteurs Ossau et Haute-Soule")
+plt.xlabel("Colonnes")
+plt.ylabel("Lignes")
+
+plt.xlim(3250, 6250)
+plt.ylim(2500, 750)
+
+plt.show()
+
