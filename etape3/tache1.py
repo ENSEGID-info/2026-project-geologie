@@ -54,6 +54,9 @@ def tableau_bassin(bassin, failles):
     t["Densité (km/km²)"] = t["Longueur (km)"] / surface
     return t, surface
 
+abassins = r"H:\TD_info\donnes\Failles\Donnees_Projets_Info_1A\Bassins versants\bassins_versants.shp"
+afailles = r"H:\TD_info\donnes\Failles\Donnees_Projets_Info_1A\CartesGeol\CartesGeol\France\GEO050K_HARM_064\Failles données\GEO050K_HARM_064_L_STRUCT_2154.shp"
+CHEMIN_SORTIE  = r"H:\TD_info\tableau_failles.xlsx"
 
 def main():
     p = argparse.ArgumentParser(description=__doc__,
@@ -63,7 +66,7 @@ def main():
     p.add_argument("--sortie", help="Fichier .xlsx (un onglet par bassin) ou .csv (préfixé)")
     a = p.parse_args()
 
-    bassins, failles = lire(a.bassins), lire(a.failles)
+    bassins, failles = lire(abassins), lire(afailles)
     failles = failles[["CODE", "geometry"]]
     resultats = {}
     for titre, vallee in BASSINS.items():
@@ -83,8 +86,8 @@ def main():
                                         .replace("d'", "").replace("de ", "")[:31])
         else:
             for titre, t in resultats.items():
-                t.round(3).to_csv(f"{titre}_{a.sortie}", sep=";", decimal=",")
-        print(f"\nRésultats enregistrés : {a.sortie}")
+                t.round(3).to_csv(f"{titre}_{CHEMIN_SORTIE}", sep=";", decimal=",")
+        print(f"\nRésultats enregistrés : {CHEMIN_SORTIE}")
 
 
 if __name__ == "__main__":
