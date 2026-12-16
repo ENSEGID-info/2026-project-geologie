@@ -2,6 +2,13 @@
 import geopandas as gpd
 import pandas as pd
 
+
+from pathlib import Path
+
+import numpy as np
+import rasterio
+from rasterio.merge import merge
+
 def associer_lithologie_profils(
     profils: pd.DataFrame, couche_litho: gpd.GeoDataFrame
   ) -> gpd.GeoDataFrame:
@@ -46,11 +53,6 @@ Sortie  : MNT assemblé (tableau numpy + géoréférencement) et, en option,
 Dépendance : rasterio  ->  conda install -c conda-forge rasterio
 """
 
-from pathlib import Path
-
-import numpy as np
-import rasterio
-from rasterio.merge import merge
 
 # Valeur "sans donnée" utilisée par le RGE ALTI (NODATA_value dans l'en-tête .asc)
 NODATA_RGE_ALTI = -99999.0
@@ -58,9 +60,10 @@ NODATA_RGE_ALTI = -99999.0
 CRS_RGE_ALTI = "EPSG:2154"
 
 
+
 def assembler_mnt(
     dossier_dalles,
-    fichier_sortie=None,
+    fichier_sortie,
     motif="*.asc",
     crs=CRS_RGE_ALTI,
     nodata=NODATA_RGE_ALTI,
@@ -151,7 +154,7 @@ def assembler_mnt(
     }
 
     # 5. Écriture optionnelle du GeoTIFF
-    if fichier_sortie is not None:
+    if fichier_sortie != r"H:\TD_info\donnees":
         fichier_sortie = Path(fichier_sortie)
         fichier_sortie.parent.mkdir(parents=True, exist_ok=True)
         a_ecrire = np.where(np.isnan(mnt), nodata, mnt).astype("float32")
@@ -161,6 +164,10 @@ def assembler_mnt(
 
     print(
         f"MNT assemblé : {mnt.shape[1]} x {mnt.shape[0]} pixels | "
-        f"Z min = {np.nanmin(mnt):.1f} m | Z max = {np.nanmax(mnt):.1f} m"
-    )
-    return mnt, transform, profil
+        f"Z min = {np.nanmin(mnt):.1f} m | Z max = {np.nanmax(mnt):.1f} m"  
+        )
+
+    return mnt, transform, profil 
+
+
+assembler_mnt(r"C:\Users\ldesagher\Downloads\DEM\DEM\RGEALTI_2-0_5M_ASC_LAMB93-IGN69_D064_2021-04-19\RGEALTI\1_DONNEES_LIVRAISON_2021-10-00009\RGEALTI_MNT_5M_ASC_LAMB93_IGN69_D064", r"H:\TD_info\donnees")

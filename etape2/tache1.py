@@ -1,6 +1,8 @@
 #Amaïa
 from pathlib import Path
+import geopandas as gpd
 
+from pathlib import Path
 import geopandas as gpd
 import numpy as np
 import rasterio
@@ -14,7 +16,7 @@ def masquer_mnt(
     chemin_sortie: str,
     invert: bool = False,
 ) -> str:
-   
+
     if geometries.empty:
         raise ValueError("geometries est vide")
 
@@ -26,7 +28,7 @@ def masquer_mnt(
             source,
             list(geometries),
             invert=invert,
-            crop=not invert, 
+            crop=not invert,
             nodata=nodata,
         )
         profil = source.profile.copy()
