@@ -42,7 +42,7 @@ def raster_erodabilite_ossau (geologie_avec_lithologie_ossau: gpd.GeoDataFrame,c
     if geologie_avec_lithologie_ossau.crs != crs_mnt:
         geologie_avec_lithologie_ossau = geologie_avec_lithologie_ossau.to_crs(crs_mnt)
 
-    colonne = "classe"
+    colonne = "erodabilit"
 
     if colonne not in geologie_avec_lithologie_ossau.columns:
         raise ValueError(
@@ -169,7 +169,7 @@ def raster_erodabilite_haute_soule(geologie_avec_lithologie_haute_soule: gpd.Geo
     if geologie_avec_lithologie_haute_soule.crs != crs_mnt:
         geologie_avec_lithologie_haute_soule = geologie_avec_lithologie_haute_soule.to_crs(crs_mnt)
 
-    colonne = "classe"
+    colonne = "erodabilit"
 
     if colonne not in geologie_avec_lithologie_haute_soule.columns:
         raise ValueError(
@@ -231,9 +231,9 @@ plt.figure(figsize=(10, 8))
 
 plt.imshow(f, cmap="viridis")
 
-plt.colorbar(label="Classe géologique")
+plt.colorbar(label="Érodabilité")
 
-plt.title("Carte géologique du secteur Haute-Soule")
+plt.title("Carte d'érodabilité du secteur Haute-Soule")
 plt.xlabel("Colonnes")
 plt.ylabel("Lignes")
 
